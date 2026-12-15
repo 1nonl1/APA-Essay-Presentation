@@ -1,1 +1,35 @@
-
+body {
+    font-family: Arial, sans-serif;
+    align-content: center;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #333;
+}
+header {
+    background: #dbf8ff;
+    color: #000000;
+    padding: 10px 0;
+    text-align: center;
+}
+.content {
+    padding: 1%;
+    max-width: 800px;
+    margin: 1% auto;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+a {
+    color: #007BFF;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+/* .pros {
+    background: #f9fcff;
+    border-left: 4px solid #cecece;
+    padding: 10px;
+    margin: 20px 0;
+} */

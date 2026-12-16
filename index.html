@@ -50,25 +50,29 @@
             </ul>
     </div>
     <br>
-    <!-- <div class="box">
-        <h2>Survey</h2>
-        <form id="surveyForm">            
-            <label>Do you implement AI?</label>
-            <select id="rating">
-                <option value="1">Yes</option>
-                <option value="2">No</option>
-            </select>
-            
-            <button type="submit" id="submitBtn">Submit Survey</button>
-        </form>
-        <p id="status"></p>
-    </div>
-    
-    <div class="box">
-        <h2>Live Statistics</h2>
-        <p>Total Responses: <strong id="totalCount">Loading...</strong></p>
-        <p>Average Rating: <strong id="avgRating">Loading...</strong></p>
-    </div> -->
+      <div class="box">
+    <h2>Quick Poll</h2>
+    <p>Do you agree?</p>
+    <form id="pollForm">
+      <label class="option">
+        <input type="radio" name="vote" value="Yes" required> Yes
+      </label>
+      <label class="option">
+        <input type="radio" name="vote" value="No" required> No
+      </label>
+      <button type="submit" id="submitBtn">Vote</button>
+    </form>
+    <p id="status"></p>
+  </div>
+
+  <div class="box">
+    <h2>Results</h2>
+    <p>Total Votes: <strong id="totalCount">Loading...</strong></p>
+    <p>Yes: <strong id="yesStats">-</strong></p>
+    <p>No: <strong id="noStats">-</strong></p>
+  </div>
+
+  <script src="app.js"></script>
     <script src="app.js"></script>
     <div>
         <h1 style="text-align: center;">Sources</h1>

@@ -31,3 +31,20 @@ a {
 a:hover {
     text-decoration: underline;
 }
+button {
+    width: 100%; 
+    padding: 10px; 
+    margin-top: 10px; 
+    cursor: pointer; 
+}
+.option {
+    display: block; 
+    margin: 10px 0; 
+    font-size: 1.1em; 
+}
+.box { 
+    border: 1px solid #ccc; 
+    padding: 20px; 
+    border-radius: 8px; 
+    margin-bottom: 20px;
+}

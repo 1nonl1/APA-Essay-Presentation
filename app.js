@@ -1,50 +1,44 @@
-const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwX6YIGIPUeqMmDwzrKNEA6AoQkv4wFDT7FyQL0zDFHrSiFENo9d0n4awOAU8-O6Ulq/exec";
 
-const form = document.getElementById("surveyForm");
+const form = document.getElementById("pollForm");
 const statusText = document.getElementById("status");
 
-// Fetch and print statistics when the page loads
 async function loadStats() {
   try {
     const response = await fetch(SCRIPT_URL);
     const stats = await response.json();
 
-    document.getElementById("totalCount").textContent = stats.totalResponses;
-    document.getElementById("avgRating").textContent = `${stats.averageRating} / 5`;
+    document.getElementById("totalCount").textContent = stats.total;
+    document.getElementById("yesStats").textContent = `${stats.yesCount} (${stats.yesPercent}%)`;
+    document.getElementById("noStats").textContent = `${stats.noCount} (${stats.noPercent}%)`;
   } catch (error) {
     console.error("Error fetching stats:", error);
   }
 }
 
-// Handle form submission
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
+  const selected = document.querySelector('input[name="vote"]:checked').value;
+  
   document.getElementById("submitBtn").disabled = true;
   statusText.textContent = "Submitting...";
 
-  const payload = {
-    name: document.getElementById("name").value,
-    rating: document.getElementById("rating").value
-  };
-
   try {
-    // Note: Sending as text/plain avoids CORS preflight issues with Google Apps Script
     await fetch(SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify({ answer: selected })
     });
 
-    statusText.textContent = "Thank you! Response recorded.";
+    statusText.textContent = "Vote recorded!";
     form.reset();
-    await loadStats(); // Refresh statistics immediately
+    await loadStats();
   } catch (error) {
-    statusText.textContent = "Error submitting form.";
+    statusText.textContent = "Error submitting vote.";
     console.error(error);
   } finally {
     document.getElementById("submitBtn").disabled = false;
   }
 });
 
-// Initial load
 loadStats();

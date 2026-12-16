@@ -20,6 +20,10 @@ header {
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
+.hanging_indent{
+    padding-left: 2em;
+    text-indent: -2em;
+}
 a {
     color: #007BFF;
     text-decoration: none;

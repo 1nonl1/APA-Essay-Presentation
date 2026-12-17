@@ -49,7 +49,6 @@ form.addEventListener("submit", async (e) => {
     statusText.textContent = "Vote recorded!";
     
     await loadStats();
-    document.getElementById("results").style.display = "block";
   } catch (error) {
     statusText.textContent = "Error submitting vote.";
     submitBtn.disabled = false;

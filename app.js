@@ -1,7 +1,19 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwX6YIGIPUeqMmDwzrKNEA6AoQkv4wFDT7FyQL0zDFHrSiFENo9d0n4awOAU8-O6Ulq/exec";
+const POLL_ID = "my_yes_no_poll_v1"; 
 
 const form = document.getElementById("pollForm");
+const submitBtn = document.getElementById("submitBtn");
 const statusText = document.getElementById("status");
+
+
+function checkVoteStatus() {
+  if (localStorage.getItem(POLL_ID) === "true") {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "You Have Already Voted!";
+    document.querySelectorAll('input[name="vote"]').forEach(input => input.disabled = true);
+    statusText.textContent = "You have already submitted a vote on this device.";
+  }
+}
 
 async function loadStats() {
   try {
@@ -18,9 +30,11 @@ async function loadStats() {
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const selected = document.querySelector('input[name="vote"]:checked').value;
   
-  document.getElementById("submitBtn").disabled = true;
+  if (localStorage.getItem(POLL_ID) === "true") return;
+
+  const selected = document.querySelector('input[name="vote"]:checked').value;
+  submitBtn.disabled = true;
   statusText.textContent = "Submitting...";
 
   try {
@@ -30,15 +44,18 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify({ answer: selected })
     });
 
+    localStorage.setItem(POLL_ID, "true");
+    checkVoteStatus();
     statusText.textContent = "Vote recorded!";
-    form.reset();
+    
     await loadStats();
+    document.getElementById("results").style.display = "block";
   } catch (error) {
     statusText.textContent = "Error submitting vote.";
+    submitBtn.disabled = false;
     console.error(error);
-  } finally {
-    document.getElementById("submitBtn").disabled = false;
   }
 });
 
+checkVoteStatus();
 loadStats();

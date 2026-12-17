@@ -38,20 +38,20 @@ form.addEventListener("submit", async (e) => {
   statusText.textContent = "Submitting...";
 
   try {
+    localStorage.setItem(POLL_ID, "true");
+    document.querySelectorAll('input[name="vote"]').forEach(input => input.disabled = true);
+
     await fetch(SCRIPT_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ answer: selected })
     });
 
-    localStorage.setItem(POLL_ID, "true");
-    checkVoteStatus();
     statusText.textContent = "Vote recorded!";
     
     await loadStats();
   } catch (error) {
-    statusText.textContent = "Error submitting vote.";
-    submitBtn.disabled = false;
+    statusText.textContent = "Could not confirm your vote. This browser is locked to prevent a duplicate.";
     console.error(error);
   }
 });

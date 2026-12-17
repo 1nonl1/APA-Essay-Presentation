@@ -12,7 +12,6 @@ function checkVoteStatus() {
     submitBtn.disabled = true;
     submitBtn.textContent = "You Have Already Voted!";
     document.querySelectorAll('input[name="vote"]').forEach(input => input.disabled = true);
-    statusText.textContent = "You have already submitted a vote on this device.";
   }
 }
 
@@ -53,7 +52,7 @@ form.addEventListener("submit", async (e) => {
     
     await loadStats();
   } catch (error) {
-    statusText.textContent = "Could not confirm your vote. This browser is locked to prevent a duplicate.";
+    statusText.textContent = "Could not confirm your vote.";
     console.error(error);
   }
 });

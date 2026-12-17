@@ -12,6 +12,7 @@ function checkVoteStatus() {
     submitBtn.disabled = true;
     submitBtn.textContent = "You Have Already Voted!";
     document.querySelectorAll('input[name="vote"]').forEach(input => input.disabled = true);
+    resultsDiv.style.display = "block";
   }
 }
 

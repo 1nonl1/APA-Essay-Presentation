@@ -4,6 +4,7 @@ const POLL_ID = "my_yes_no_poll_v1";
 const form = document.getElementById("pollForm");
 const submitBtn = document.getElementById("submitBtn");
 const statusText = document.getElementById("status");
+const resultsDiv = document.getElementById("results");
 
 
 function checkVoteStatus() {
@@ -48,6 +49,7 @@ form.addEventListener("submit", async (e) => {
     });
 
     statusText.textContent = "Vote recorded!";
+    resultsDiv.style.display = "block";
     
     await loadStats();
   } catch (error) {
